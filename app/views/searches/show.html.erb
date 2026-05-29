@@ -1,0 +1,41 @@
+<% content_for :title, "Search" %>
+<h1 class="text-2xl font-semibold mb-6">Search comments</h1>
+
+<%= form_with url: search_path, method: :get do |f| %>
+  <div class="flex gap-2 mb-8">
+    <%= f.text_field :q,
+                     value: @query,
+                     placeholder: "Enter text to search...",
+                     autofocus: true,
+                     class: "flex-1 border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" %>
+    <%= f.submit "Search",
+                 class: "px-5 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors cursor-pointer" %>
+  </div>
+<% end %>
+
+<% if @query.present? %>
+  <p class="text-sm text-slate-400 mb-4">
+    Found: <strong class="text-slate-700"><%= @results.length %></strong> for "<%= @query %>"
+  </p>
+  <% if @results.empty? %>
+    <div class="text-center py-16 text-slate-400">
+      <div class="text-4xl mb-3">🔍</div>
+      <p>Nothing found</p>
+    </div>
+  <% else %>
+    <div class="space-y-3">
+      <% @results.each do |comment| %>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center uppercase">
+              <%= comment.user.username.first %>
+            </span>
+            <span class="text-sm font-medium text-indigo-700">@<%= comment.user.username %></span>
+            <span class="text-xs text-slate-400"><%= time_ago_in_words(comment.created_at) %> ago</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed"><%= comment.body %></p>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

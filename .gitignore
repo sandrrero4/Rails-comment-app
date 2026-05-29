@@ -1,0 +1,9 @@
+/.bundle
+/vendor/bundle
+/log/*
+/tmp/*
+/storage/*
+/node_modules
+.DS_Store
+.byebug_history
+coverage
